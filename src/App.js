@@ -61,12 +61,12 @@ class Login extends Component {
   render() {
     const {username, password, showErrorMsg, errorMsg} = this.state
     return (
-      <div>
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
-          alt="website logo"
-        />
-        <form onSubmit={this.submitForm}>
+      <div className="login-container">
+        <form className="login-form" onSubmit={this.submitForm}>
+          <img
+            src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
+            alt="website logo"
+          />
           <label htmlFor="username">USERNAME</label>
           <input
             type="text"
@@ -99,7 +99,7 @@ const Header = withRouter(props => {
     history.replace('/login')
   }
   return (
-    <nav>
+    <nav className="navbar">
       <ul>
         <li>
           <Link to="/">
@@ -125,7 +125,7 @@ const Header = withRouter(props => {
 
 // ---------------- Home ----------------
 const Home = () => (
-  <div>
+  <div className="home-container">
     <Header />
     <h1>Find The Job That Fits Your Life</h1>
     <p>
@@ -239,7 +239,7 @@ class Jobs extends Component {
         </div>
       )
     return (
-      <div>
+      <div className="profile-section">
         <img src={userProfile.profile_image_url} alt="profile" width="100" />
         <h1>{userProfile.name}</h1>
         <p>{userProfile.short_bio}</p>
@@ -255,7 +255,7 @@ class Jobs extends Component {
 
     if (apiStatusValue === apiStatus.failure)
       return (
-        <div>
+        <div className="failure-view">
           <img
             src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
             alt="failure view"
@@ -268,7 +268,7 @@ class Jobs extends Component {
 
     if (jobs.length === 0)
       return (
-        <div>
+        <div className="no-jobs">
           <img
             src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
             alt="no jobs"
@@ -279,7 +279,7 @@ class Jobs extends Component {
       )
 
     return (
-      <ul>
+      <ul className="jobs-list">
         {jobs.map(job => (
           <li key={job.id}>
             <Link to={`/jobs/${job.id}`}>
@@ -301,60 +301,66 @@ class Jobs extends Component {
   render() {
     const {searchInput} = this.state
     return (
-      <div>
+      <div className="jobs-page">
         <Header />
-        <div>
-          {this.renderProfileView()}
+        <div className="jobs-content">
+          <div className="left-column">
+            {this.renderProfileView()}
 
-          <div>
-            <input
-              type="search"
-              placeholder="Search"
-              value={searchInput}
-              onChange={this.handleSearchChange}
-            />
-            <button data-testid="searchButton" onClick={this.handleSearchClick}>
-              Search
-            </button>
+            <div className="filters">
+              <div>
+                <h1>Type of Employment</h1>
+                <ul>
+                  {employmentTypesList.map(each => (
+                    <li key={each.id}>
+                      <input
+                        type="checkbox"
+                        id={each.id}
+                        value={each.id}
+                        onChange={this.handleEmploymentChange}
+                      />
+                      <label htmlFor={each.id}>{each.label}</label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h1>Salary Range</h1>
+                <ul>
+                  {salaryRangesList.map(each => (
+                    <li key={each.id}>
+                      <input
+                        type="radio"
+                        name="salary"
+                        id={each.id}
+                        value={each.id}
+                        onChange={this.handleSalaryChange}
+                      />
+                      <label htmlFor={each.id}>{each.label}</label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h1>Type of Employment</h1>
-            <ul>
-              {employmentTypesList.map(each => (
-                <li key={each.id}>
-                  <input
-                    type="checkbox"
-                    id={each.id}
-                    value={each.id}
-                    onChange={this.handleEmploymentChange}
-                  />
-                  <label htmlFor={each.id}>{each.label}</label>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="right-column">
+            <div className="search-bar">
+              <input
+                type="search"
+                placeholder="Search"
+                value={searchInput}
+                onChange={this.handleSearchChange}
+              />
+              <button data-testid="searchButton" onClick={this.handleSearchClick}>
+                Search
+              </button>
+            </div>
 
-          <div>
-            <h1>Salary Range</h1>
-            <ul>
-              {salaryRangesList.map(each => (
-                <li key={each.id}>
-                  <input
-                    type="radio"
-                    name="salary"
-                    id={each.id}
-                    value={each.id}
-                    onChange={this.handleSalaryChange}
-                  />
-                  <label htmlFor={each.id}>{each.label}</label>
-                </li>
-              ))}
-            </ul>
+            <h2>Jobs</h2>
+            {this.renderJobsView()}
           </div>
-
-          <h2>Jobs</h2>
-          {this.renderJobsView()}
         </div>
       </div>
     )
@@ -395,7 +401,7 @@ class JobDetails extends Component {
       return <div data-testid="loader">Loading...</div>
     if (status === apiStatus.failure)
       return (
-        <div>
+        <div className="failure-view">
           <Header />
           <img
             src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
@@ -409,55 +415,53 @@ class JobDetails extends Component {
     if (!jobDetails) return null
 
     return (
-      <div>
+      <div className="job-details-container">
         <Header />
-        <div>
-          <h1>{jobDetails.title}</h1>
-          <img src={jobDetails.company_logo_url} alt="company logo" />
-          <p>{jobDetails.job_description}</p>
-          <p>Location: {jobDetails.location}</p>
-          <p>Package: {jobDetails.package_per_annum}</p>
-          <p>Employment Type: {jobDetails.employment_type}</p>
-          <p>Rating: {jobDetails.rating}</p>
-          <h2>Skills</h2>
-          <ul>
-            {jobDetails.skills.map(skill => (
-              <li key={skill.name}>
-                <img src={skill.image_url} alt={skill.name} />
-                <p>{skill.name}</p>
-              </li>
-            ))}
-          </ul>
-          <h2>Life at Company</h2>
-          <p>{jobDetails.life_at_company.description}</p>
-          <img
-            src={jobDetails.life_at_company.image_url}
-            alt="life at company"
-          />
-          <a
-            href={jobDetails.company_website_url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Visit
-          </a>
+        <h1>{jobDetails.title}</h1>
+        <img src={jobDetails.company_logo_url} alt="company logo" />
+        <p>{jobDetails.job_description}</p>
+        <p>Location: {jobDetails.location}</p>
+        <p>Package: {jobDetails.package_per_annum}</p>
+        <p>Employment Type: {jobDetails.employment_type}</p>
+        <p>Rating: {jobDetails.rating}</p>
+        <h2>Skills</h2>
+        <ul className="skills-list">
+          {jobDetails.skills.map(skill => (
+            <li key={skill.name}>
+              <img src={skill.image_url} alt={skill.name} />
+              <p>{skill.name}</p>
+            </li>
+          ))}
+        </ul>
+        <h2>Life at Company</h2>
+        <p>{jobDetails.life_at_company.description}</p>
+        <img
+          src={jobDetails.life_at_company.image_url}
+          alt="life at company"
+        />
+        <a
+          href={jobDetails.company_website_url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Visit
+        </a>
 
-          <h2>Similar Jobs</h2>
-          <ul>
-            {similarJobs.map(job => (
-              <li key={job.id}>
-                <Link to={`/jobs/${job.id}`}>
-                  <img src={job.company_logo_url} alt="company logo" />
-                  <h3>{job.title}</h3>
-                  <p>{job.rating}</p>
-                  <p>{job.location}</p>
-                  <p>{job.employment_type}</p>
-                  <p>{job.job_description}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h2>Similar Jobs</h2>
+        <ul className="similar-jobs">
+          {similarJobs.map(job => (
+            <li key={job.id}>
+              <Link to={`/jobs/${job.id}`}>
+                <img src={job.company_logo_url} alt="company logo" />
+                <h3>{job.title}</h3>
+                <p>{job.rating}</p>
+                <p>{job.location}</p>
+                <p>{job.employment_type}</p>
+                <p>{job.job_description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     )
   }
@@ -465,7 +469,7 @@ class JobDetails extends Component {
 
 // ---------------- Not Found ----------------
 const NotFound = () => (
-  <div>
+  <div className="not-found-container">
     <Header />
     <img
       src="https://assets.ccbp.in/frontend/react-js/not-found-img.png"
